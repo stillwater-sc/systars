@@ -1,54 +1,231 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="760" height="644" viewBox="0 0 760 644" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="13">
-<title>SystolicTop data path: operands flow down the left, results climb the right</title>
+<svg xmlns="http://www.w3.org/2000/svg" width="1120" height="960" viewBox="0 0 1120 960">
+<title>SystolicTop block diagram: operands flow down the left, results climb the right</title>
 <style>
-.bg{fill:#ffffff}.fg{fill:#1b1f24}.muted{fill:#59636e}
-.box{fill:none;stroke:#8c959f;stroke-width:1.25}.edge{fill:none;stroke:#8c959f;stroke-width:1.25}.head{fill:#8c959f}
-.accent{fill:#2f6fde;fill-opacity:.12;stroke:#2f6fde;stroke-width:2}
+text{font-family:system-ui,-apple-system,'Segoe UI',sans-serif}
+.h{font-size:13px;font-weight:700} .h2{font-size:12.5px;font-weight:700} .g{font-size:12px;font-weight:600}
+.s{font-size:11px} .lab{font-size:11px;font-weight:600;paint-order:stroke;stroke-width:4px} .pet{font-size:10px;font-weight:600}
+.box,.pe{stroke-width:1} .group{stroke-dasharray:4 3} .arr{stroke-width:1.5}
+.op,.res,.ctl{fill:none;stroke-width:1.6} .res{stroke-width:2} .ctl{stroke-dasharray:5 3}
+.bg{fill:#ffffff} text{fill:#13242e} .g,.s,.pet{fill:#4d5f69}
+.lab{stroke:#ffffff} .box,.pe{fill:#ffffff;stroke:#9db0ba}
+.group{fill:#f5f6f7;stroke:#9db0ba} .opf{fill:#eef3fb;stroke:#8fb0e3}
+.resf{fill:#fcf0f6;stroke:#e08cbd} .arr{fill:#f6f9fd;stroke:#13242e}
+.l3{fill:#13242e} .l3+text{fill:#ffffff}
+.op{stroke:#1d5fc4} .res{stroke:#c0127a} .ctl{stroke:#6b7d87}
+.mk-op{fill:#1d5fc4} .mk-res{fill:#c0127a} .mk-ctl{fill:#6b7d87}
 @media (prefers-color-scheme: dark){
-.bg{fill:#17181c}.fg{fill:#e6e8eb}.muted{fill:#9aa4ae}
-.box,.edge{stroke:#6e7781}.head{fill:#6e7781}.accent{fill:#5b9bff;stroke:#5b9bff}}
+.bg{fill:#0d1c24} text{fill:#e6eef2} .g,.s,.pet{fill:#9fb2bc}
+.lab{stroke:#0d1c24} .box,.pe{fill:#13252f;stroke:#3d5563}
+.group{fill:#132129;stroke:#3d5563} .opf{fill:#15283a;stroke:#40618d}
+.resf{fill:#2a1d2b;stroke:#8a4a6e} .arr{fill:#10212d;stroke:#e6eef2}
+.l3{fill:#e6eef2} .l3+text{fill:#0d1c24}
+.op{stroke:#74a9ff} .res{stroke:#ff7ab8} .ctl{stroke:#8fa3ad}
+.mk-op{fill:#74a9ff} .mk-res{fill:#ff7ab8} .mk-ctl{fill:#8fa3ad}}
 </style>
-<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path class="head" d="M0 0L10 5L0 10z"/></marker></defs>
-<rect class="bg" width="760" height="644" rx="6"/>
-<text x="24" y="30" font-size="15" font-weight="600" class="fg">Operands flow down the left, results climb the right</text>
-<text x="24" y="50" font-size="11.5" class="muted">Every command starts only when its credits and tile-ready tokens are there (controller/sync.py).</text>
-<g class="edge" marker-end="url(#arrow)">
-<path d="M189 124V176"/><path d="M571 176V124"/>
-<path d="M189 248V300"/><path d="M571 300V248"/>
-<path d="M189 372V424"/><path d="M571 424V372"/>
-<path d="M189 496V548"/><path d="M571 548V496"/>
-</g>
-<rect class="box" x="24" y="68" width="712" height="56" rx="8"/>
-<text x="380" y="92" text-anchor="middle" font-weight="600" class="fg">L3 · external memory over the AXI master port</text>
-<text x="380" y="110" text-anchor="middle" font-size="11.5" class="muted">a memory tile in a SoC; a byte-addressed Python model in the tests</text>
-<rect class="box" x="24" y="176" width="330" height="72" rx="8"/>
-<text x="189" y="200" text-anchor="middle" font-weight="600" class="fg">L2 · Scratchpad</text>
-<text x="189" y="218" text-anchor="middle" font-size="11.5" class="muted">whole-tile slots, one credit each</text>
-<text x="189" y="234" text-anchor="middle" font-size="11.5" class="muted">two read ports feed the Streamer</text>
-<rect class="box" x="406" y="176" width="330" height="72" rx="8"/>
-<text x="571" y="200" text-anchor="middle" font-weight="600" class="fg">Accumulator</text>
-<text x="571" y="218" text-anchor="middle" font-size="11.5" class="muted">C tiles in slots; a LOAD can preset a bias or C</text>
-<text x="571" y="234" text-anchor="middle" font-size="11.5" class="muted">STORE applies the activation per element</text>
-<rect class="accent" x="24" y="300" width="712" height="72" rx="8"/>
-<text x="380" y="324" text-anchor="middle" font-weight="600" class="fg">Streamer · controller/streamer.py</text>
-<text x="380" y="342" text-anchor="middle" font-size="11.5" class="fg">starts a command only when the fabric can take it on schedule, then never stalls</text>
-<text x="380" y="358" text-anchor="middle" font-size="11.5" class="muted">events: completed (L2 credit returned) and result (accumulator token emitted)</text>
-<rect class="box" x="24" y="424" width="330" height="72" rx="8"/>
-<text x="189" y="448" text-anchor="middle" font-weight="600" class="fg">L1 stream buffers</text>
-<text x="189" y="466" text-anchor="middle" font-size="11.5" class="muted">one per row (A) and per column (B)</text>
-<text x="189" y="482" text-anchor="middle" font-size="11.5" class="muted">loaded on consecutive clocks: the skew</text>
-<rect class="box" x="406" y="424" width="330" height="72" rx="8"/>
-<text x="571" y="448" text-anchor="middle" font-weight="600" class="fg">L1 result buffers</text>
-<text x="571" y="466" text-anchor="middle" font-size="11.5" class="muted">one FIFO per array column</text>
-<text x="571" y="482" text-anchor="middle" font-size="11.5" class="muted">turn result columns back into rows</text>
-<rect class="box" x="24" y="548" width="712" height="72" rx="8"/>
-<text x="380" y="572" text-anchor="middle" font-weight="600" class="fg">SystolicArray · R × C PEs (PE → PEArray → grid of PEArrays)</text>
-<text x="380" y="590" text-anchor="middle" font-size="11.5" class="muted">every PE link registered: a value moves one PE per clock; no skew registers</text>
-<text x="380" y="606" text-anchor="middle" font-size="11.5" class="muted">A east · B and partial sums south · OS results north</text>
-<g font-size="11.5" class="muted">
-<text x="199" y="154">BlockMover LOAD</text><text x="581" y="154">BlockMover STORE</text>
-<text x="199" y="278">one L2 row per clock per port</text><text x="581" y="278">result rows</text>
-<text x="199" y="402">a block per buffer</text><text x="581" y="402">row-major rows</text>
-<text x="199" y="526">staggered element streams</text><text x="581" y="526">results by column</text>
-</g>
+<defs><marker id="m-op" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-op"/></marker><marker id="m-res" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-res"/></marker><marker id="m-ctl" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" class="mk-ctl"/></marker></defs>
+<rect class="bg" width="1120" height="960" rx="6"/>
+<rect x="290" y="20" width="810" height="50" rx="6" class="l3"/>
+<text x="305" y="50" class="h">L3 · external memory, over the tile&#x27;s one AXI master port</text>
+<rect x="290" y="100" width="810" height="110" rx="6" class="group"/>
+<text x="305" y="118" class="g">BlockMover · controller/blockmover.py</text>
+<rect x="305" y="128" width="455" height="72" rx="6" class="box"/>
+<text x="319" y="149" class="h">BlockMoverIn · LOAD</text>
+<text x="319" y="167" class="s">StreamReader: len rows, stride apart, from any byte address</text>
+<text x="319" y="183" class="s">TRANSPOSE corner turn · CLEAR · BROADCAST(_TRANSPOSE)</text>
+<rect x="820" y="128" width="265" height="72" rx="6" class="box"/>
+<text x="834" y="149" class="h">BlockMoverOut · STORE</text>
+<text x="834" y="167" class="s">StreamWriter · optional TRANSPOSE</text>
+<text x="834" y="183" class="s">no AXI burst crosses 4 KB</text>
+<path d="M620 70 V126" class="op" marker-end="url(#m-op)"/>
+<text x="628" y="96" class="lab">AR / R · read</text>
+<path d="M950 128 V72" class="res" marker-end="url(#m-res)"/>
+<text x="958" y="96" class="lab">AW / W / B · write</text>
+<rect x="290" y="240" width="470" height="130" rx="6" class="opf"/>
+<text x="305" y="260" class="h">L2 · scratchpad · memory/scratchpad.py</text>
+<text x="305" y="277" class="s">whole-tile slots · crossbar gives each group to port A or B</text>
+<rect x="305" y="290" width="215" height="66" rx="6" class="box"/>
+<text x="319" y="311" class="h">A group</text>
+<text x="319" y="329" class="s">rows 0 .. G−1: A tiles</text>
+<text x="319" y="345" class="s">N × 1R1W banks</text>
+<rect x="530" y="290" width="215" height="66" rx="6" class="box"/>
+<text x="544" y="311" class="h">B group</text>
+<text x="544" y="329" class="s">rows G .. 2G−1: B tiles</text>
+<text x="544" y="345" class="s">N × 1R1W banks</text>
+<path d="M530 200 V238" class="op" marker-end="url(#m-op)"/>
+<text x="538" y="226" class="lab">write port · one row per clock</text>
+<rect x="820" y="240" width="280" height="260" rx="6" class="resf"/>
+<text x="835" y="260" class="h">Combiner · memory/combiner.py</text>
+<text x="835" y="277" class="s">L2&#x27;s result group (LocalAddr bit 31)</text>
+<rect x="835" y="290" width="250" height="56" rx="6" class="box"/>
+<text x="849" y="311" class="h">Result group · 1R1W banks</text>
+<text x="849" y="329" class="s">C tiles, one slot per tile</text>
+<rect x="835" y="356" width="250" height="70" rx="6" class="box"/>
+<text x="849" y="377" class="h">Epilogue · final commit only</text>
+<text x="849" y="395" class="s">4 profiles: requant, SFU (ReLU…)</text>
+<text x="849" y="411" class="s">out: wide · int8 · MXINT8</text>
+<rect x="835" y="436" width="250" height="56" rx="6" class="box"/>
+<text x="849" y="457" class="h">Merge · overwrite or accumulate</text>
+<text x="849" y="475" class="s">forwarded for back-to-back K</text>
+<path d="M960 436 V428" class="res" marker-end="url(#m-res)"/>
+<path d="M960 356 V348" class="res" marker-end="url(#m-res)"/>
+<path d="M1000 290 V200" class="res" marker-end="url(#m-res)"/>
+<text x="1008" y="226" class="lab">STORE reads</text>
+<path d="M740 200 V222 H850 V238" class="op" marker-end="url(#m-op)"/>
+<text x="778" y="216" class="lab">LOAD bit 31: bias / C</text>
+<rect x="290" y="410" width="470" height="82" rx="6" class="box"/>
+<text x="304" y="431" class="h">Streamer · controller/streamer.py · EXECUTE</text>
+<text x="304" y="449" class="s">CONFIG · PRELOAD · COMPUTE · COMPUTE_ACCUMULATE</text>
+<text x="304" y="465" class="s">starts a command only when the fabric can take it on schedule</text>
+<text x="304" y="481" class="s">never stalls; returns the L2 credit once the last block is in L1</text>
+<path d="M410 370 V408" class="op" marker-end="url(#m-op)"/>
+<text x="418" y="394" class="lab">port A · stream</text>
+<path d="M640 370 V408" class="op" marker-end="url(#m-op)"/>
+<text x="648" y="394" class="lab">port B · stream / PRELOAD</text>
+<rect x="420" y="530" width="280" height="44" rx="6" class="opf"/>
+<text x="432" y="548" class="h2">L1 B buffers (OS) · W chain (WS, IS)</text>
+<text x="432" y="565" class="s">one per array column</text>
+<rect x="320" y="610" width="80" height="250" rx="6" class="opf"/>
+<text x="360" y="640" class="h2" text-anchor="middle">L1 A</text>
+<text x="360" y="656" class="h2" text-anchor="middle">buffers</text>
+<text x="360" y="680" class="s" text-anchor="middle">one per</text>
+<text x="360" y="695" class="s" text-anchor="middle">array row</text>
+<path d="M560 492 V528" class="op" marker-end="url(#m-op)"/>
+<path d="M360 492 V608" class="op" marker-end="url(#m-op)"/>
+<text x="368" y="560" class="lab">blocks</text>
+<rect x="420" y="600" width="340" height="270" rx="6" class="arr"/>
+<path d="M400 635 H448" class="op" marker-end="url(#m-op)"/>
+<rect x="450" y="618" width="40" height="34" rx="4" class="pe"/>
+<text x="470" y="639" class="pet" text-anchor="middle">PE</text>
+<rect x="510" y="618" width="40" height="34" rx="4" class="pe"/>
+<text x="530" y="639" class="pet" text-anchor="middle">PE</text>
+<rect x="570" y="618" width="40" height="34" rx="4" class="pe"/>
+<text x="590" y="639" class="pet" text-anchor="middle">PE</text>
+<rect x="630" y="618" width="40" height="34" rx="4" class="pe"/>
+<text x="650" y="639" class="pet" text-anchor="middle">PE</text>
+<path d="M490 635 H508" class="op" marker-end="url(#m-op)"/>
+<path d="M550 635 H568" class="op" marker-end="url(#m-op)"/>
+<path d="M610 635 H628" class="op" marker-end="url(#m-op)"/>
+<path d="M400 681 H448" class="op" marker-end="url(#m-op)"/>
+<rect x="450" y="664" width="40" height="34" rx="4" class="pe"/>
+<text x="470" y="685" class="pet" text-anchor="middle">PE</text>
+<rect x="510" y="664" width="40" height="34" rx="4" class="pe"/>
+<text x="530" y="685" class="pet" text-anchor="middle">PE</text>
+<rect x="570" y="664" width="40" height="34" rx="4" class="pe"/>
+<text x="590" y="685" class="pet" text-anchor="middle">PE</text>
+<rect x="630" y="664" width="40" height="34" rx="4" class="pe"/>
+<text x="650" y="685" class="pet" text-anchor="middle">PE</text>
+<path d="M490 681 H508" class="op" marker-end="url(#m-op)"/>
+<path d="M550 681 H568" class="op" marker-end="url(#m-op)"/>
+<path d="M610 681 H628" class="op" marker-end="url(#m-op)"/>
+<path d="M400 727 H448" class="op" marker-end="url(#m-op)"/>
+<rect x="450" y="710" width="40" height="34" rx="4" class="pe"/>
+<text x="470" y="731" class="pet" text-anchor="middle">PE</text>
+<rect x="510" y="710" width="40" height="34" rx="4" class="pe"/>
+<text x="530" y="731" class="pet" text-anchor="middle">PE</text>
+<rect x="570" y="710" width="40" height="34" rx="4" class="pe"/>
+<text x="590" y="731" class="pet" text-anchor="middle">PE</text>
+<rect x="630" y="710" width="40" height="34" rx="4" class="pe"/>
+<text x="650" y="731" class="pet" text-anchor="middle">PE</text>
+<path d="M490 727 H508" class="op" marker-end="url(#m-op)"/>
+<path d="M550 727 H568" class="op" marker-end="url(#m-op)"/>
+<path d="M610 727 H628" class="op" marker-end="url(#m-op)"/>
+<path d="M400 773 H448" class="op" marker-end="url(#m-op)"/>
+<rect x="450" y="756" width="40" height="34" rx="4" class="pe"/>
+<text x="470" y="777" class="pet" text-anchor="middle">PE</text>
+<rect x="510" y="756" width="40" height="34" rx="4" class="pe"/>
+<text x="530" y="777" class="pet" text-anchor="middle">PE</text>
+<rect x="570" y="756" width="40" height="34" rx="4" class="pe"/>
+<text x="590" y="777" class="pet" text-anchor="middle">PE</text>
+<rect x="630" y="756" width="40" height="34" rx="4" class="pe"/>
+<text x="650" y="777" class="pet" text-anchor="middle">PE</text>
+<path d="M490 773 H508" class="op" marker-end="url(#m-op)"/>
+<path d="M550 773 H568" class="op" marker-end="url(#m-op)"/>
+<path d="M610 773 H628" class="op" marker-end="url(#m-op)"/>
+<path d="M470 574 V616" class="op" marker-end="url(#m-op)"/>
+<path d="M470 652 V662" class="op" marker-end="url(#m-op)"/>
+<path d="M470 698 V708" class="op" marker-end="url(#m-op)"/>
+<path d="M470 744 V754" class="op" marker-end="url(#m-op)"/>
+<path d="M530 574 V616" class="op" marker-end="url(#m-op)"/>
+<path d="M530 652 V662" class="op" marker-end="url(#m-op)"/>
+<path d="M530 698 V708" class="op" marker-end="url(#m-op)"/>
+<path d="M530 744 V754" class="op" marker-end="url(#m-op)"/>
+<path d="M590 574 V616" class="op" marker-end="url(#m-op)"/>
+<path d="M590 652 V662" class="op" marker-end="url(#m-op)"/>
+<path d="M590 698 V708" class="op" marker-end="url(#m-op)"/>
+<path d="M590 744 V754" class="op" marker-end="url(#m-op)"/>
+<path d="M650 574 V616" class="op" marker-end="url(#m-op)"/>
+<path d="M650 652 V662" class="op" marker-end="url(#m-op)"/>
+<path d="M650 698 V708" class="op" marker-end="url(#m-op)"/>
+<path d="M650 744 V754" class="op" marker-end="url(#m-op)"/>
+<text x="440" y="816" class="h">SystolicArray · R × C PEs</text>
+<text x="440" y="834" class="s">grid of PEArrays of PEs · every link registered</text>
+<text x="440" y="850" class="s">A east · B, psums, weights south · OS results north</text>
+<path d="M735 600 V590 H800 V645 H833" class="res" marker-end="url(#m-res)"/>
+<text x="706" y="580" class="lab">OS results</text>
+<path d="M735 870 V895 H800 V850 H833" class="res" marker-end="url(#m-res)"/>
+<text x="706" y="912" class="lab">WS / IS results</text>
+<rect x="820" y="560" width="280" height="350" rx="6" class="resf"/>
+<text x="835" y="580" class="h">Result path · result_path.py</text>
+<text x="835" y="597" class="s">told each result tile by the Streamer</text>
+<rect x="835" y="615" width="250" height="60" rx="6" class="box"/>
+<text x="849" y="636" class="h">L1 results · north (OS)</text>
+<text x="849" y="654" class="s">one FIFO per array column</text>
+<rect x="835" y="700" width="250" height="95" rx="6" class="box"/>
+<text x="849" y="721" class="h">Column → row turn</text>
+<text x="849" y="739" class="s">rows queued for the Combiner</text>
+<text x="849" y="755" class="s">write port: result path first,</text>
+<text x="849" y="771" class="s">then LOAD; emits the tile token</text>
+<rect x="835" y="820" width="250" height="60" rx="6" class="box"/>
+<text x="849" y="841" class="h">L1 results · south (WS, IS)</text>
+<text x="849" y="859" class="s">one FIFO per array column</text>
+<path d="M960 675 V698" class="res" marker-end="url(#m-res)"/>
+<path d="M960 820 V797" class="res" marker-end="url(#m-res)"/>
+<path d="M960 560 V502" class="res" marker-end="url(#m-res)"/>
+<text x="968" y="534" class="lab">result rows</text>
+<path d="M760 470 H790 V575 H818" class="ctl" marker-end="url(#m-ctl)"/>
+<text x="764" y="462" class="lab">describes</text>
+<rect x="20" y="100" width="230" height="82" rx="6" class="box"/>
+<text x="34" y="121" class="h">Tile command stream</text>
+<text x="34" y="139" class="s">host CSRs or an ISA instruction</text>
+<text x="34" y="155" class="s">cmd_type: 0 LOAD · 1 STORE · 2 EXEC</text>
+<text x="34" y="171" class="s">cmd_sync: credits and tokens</text>
+<rect x="20" y="210" width="230" height="126" rx="6" class="group"/>
+<text x="34" y="230" class="h">One in-order queue per process</text>
+<rect x="30" y="242" width="210" height="24" rx="6" class="box"/>
+<text x="42" y="259" class="s">LOAD queue → BlockMoverIn</text>
+<rect x="30" y="272" width="210" height="24" rx="6" class="box"/>
+<text x="42" y="289" class="s">STORE queue → BlockMoverOut</text>
+<rect x="30" y="302" width="210" height="24" rx="6" class="box"/>
+<text x="42" y="319" class="s">EXEC queue → Streamer</text>
+<path d="M135 182 V208" class="ctl" marker-end="url(#m-ctl)"/>
+<path d="M250 273 H270 V155 H288" class="ctl" marker-end="url(#m-ctl)"/>
+<path d="M270 273 V450 H288" class="ctl" marker-end="url(#m-ctl)"/>
+<text x="262" y="330" class="lab" transform="rotate(-90 262 330)" text-anchor="middle">dispatch</text>
+<rect x="20" y="366" width="230" height="150" rx="6" class="group"/>
+<text x="34" y="386" class="h">Credits and tile-ready tokens</text>
+<text x="34" y="403" class="s">controller/sync.py</text>
+<rect x="30" y="414" width="210" height="46" rx="6" class="box"/>
+<text x="44" y="435" class="h">L2 slot pool</text>
+<text x="44" y="453" class="s">fill: LOAD · read: Streamer</text>
+<rect x="30" y="464" width="210" height="46" rx="6" class="box"/>
+<text x="44" y="485" class="h">Combiner slot pool</text>
+<text x="44" y="503" class="s">fill: results, LOAD; read: STORE</text>
+<path d="M135 366 V338" class="ctl" marker-end="url(#m-ctl)"/>
+<text x="143" y="356" class="lab">firing rule</text>
+<rect x="20" y="546" width="230" height="98" rx="6" class="box"/>
+<text x="34" y="567" class="h">First-error capture · errors.py</text>
+<text x="34" y="585" class="s">first of L1, L2, SYNC, AXI errors</text>
+<text x="34" y="601" class="s">its kind, command and clock</text>
+<text x="34" y="617" class="s">err_info · err_cycle · err_rearm</text>
+<rect x="20" y="674" width="230" height="98" rx="6" class="box"/>
+<text x="34" y="695" class="h">Status and trace</text>
+<text x="34" y="713" class="s">busy · started · completed · result</text>
+<text x="34" y="729" class="s">slot states · sticky error flags</text>
+<text x="34" y="745" class="s">trace/: TileRecorder bundles</text>
+<path d="M290 945 H330" class="op" marker-end="url(#m-op)"/>
+<text x="338" y="949" class="lab">operands</text>
+<path d="M430 945 H470" class="res" marker-end="url(#m-res)"/>
+<text x="478" y="949" class="lab">results</text>
+<path d="M560 945 H600" class="ctl" marker-end="url(#m-ctl)"/>
+<text x="608" y="949" class="lab">commands, credits, descriptors</text>
 </svg>
