@@ -5,10 +5,14 @@ memory levels and two data-moving processes. It follows the CSP model of
 [kpu-sim](https://github.com/stillwater-sc/kpu-sim): processes push whole tiles downstream when
 the downstream buffer has room, and nobody polls or requests data.
 
-![SystolicTop data path: operands flow down the left, results climb the right](systolic-tile-datapath.svg)
+![SystolicTop block diagram: operands flow down the left, results climb the right](systolic-tile-datapath.svg)
 
-The left column carries operands down from L3 to the fabric; the right column carries results
-back up. The Streamer is the only process that touches both columns.
+The operand path carries tiles down from L3 to the fabric: the BlockMover's LOAD leg, L2, the
+Streamer, the L1 stream buffers. The result path carries them back up: the L1 result buffers,
+the Combiner, the STORE leg. The Streamer is the only process that touches both paths: it
+describes each result tile to the result path. The column on the far left is the control:
+one in-order queue per process, dispatched on the L2 and Combiner slot pools' credits and
+tile-ready tokens, beside the first-error capture.
 
 ## The compute hierarchy
 
